@@ -1986,8 +1986,10 @@ do_switch_frame (Lisp_Object frame, int track, int for_deletion, Lisp_Object nor
     }
 #endif /* HAVE_X_WINDOWS */
 
+  /* Like resize_echo_area_exactly, don't shrink an active minibuffer.  */
   if (!for_deletion && FRAME_HAS_MINIBUF_P (sf))
-    resize_mini_window (XWINDOW (FRAME_MINIBUF_WINDOW (sf)), 1);
+    resize_mini_window (XWINDOW (FRAME_MINIBUF_WINDOW (sf)),
+			minibuf_level == 0);
 
   if (is_tty_frame (f))
     {
